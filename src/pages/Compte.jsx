@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { useAuth } from '@/contexts/AuthContext.jsx';
+import { commander } from '@/services/api.js';
 import { usePanier } from '@/contexts/PanierContext.jsx';
 import { useRequete } from '@/hooks/useRequete.js';
 import { chargerCommandes } from '@/services/api.js';
@@ -9,10 +10,11 @@ import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
 import { Chargement, Erreur, Refus, Succes } from '@/components/Etat.jsx';
 
-// « 2026-11-17 » → « 17 novembre 2026 »const dateFr = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' });
+// « 2026-11-17 » → « 17 novembre 2026 »
+const dateFr = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' });
 
 export default function Compte() {
-  const { utilisateur,jeton } = useAuth();
+  const { utilisateur, jeton } = useAuth();
   const { panier } = usePanier();
   const { chargement, erreur, donnees: commandes, recharger } = useRequete(
     (signal) => chargerCommandes(utilisateur.id, jeton, signal),
